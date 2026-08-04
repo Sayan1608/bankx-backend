@@ -1,0 +1,185 @@
+BankX Backend Learning Notes
+
+Session 1 - Docker & PostgreSQL Fundamentals
+
+Objective
+
+Set up PostgreSQL using Docker instead of installing it directly on the
+operating system. Build a reproducible local infrastructure that will
+later grow to include Redis, Kafka, Grafana, Zipkin, and other services.
+
+------------------------------------------------------------------------
+
+Why Docker?
+
+Without Docker: - Install PostgreSQL manually. - Configure users,
+passwords and databases. - Different developers may have different
+versions.
+
+With Docker: - Run PostgreSQL inside an isolated container. - Same
+environment for every developer. - Easy to recreate and remove.
+
+------------------------------------------------------------------------
+
+Core Concepts
+
+Docker
+
+A platform that runs applications inside isolated containers.
+
+Image
+
+A blueprint or template. Example: postgres:17
+
+Java Analogy: Class
+
+Container
+
+A running instance of an image.
+
+Java Analogy: Object
+
+Image -> Container Class -> Object
+
+------------------------------------------------------------------------
+
+Docker Compose
+
+Docker Compose allows multiple containers to be managed together.
+
+Instead of multiple docker run commands, everything is described in a
+single docker-compose.yml file.
+
+Today: - PostgreSQL
+
+Future: - Redis - Kafka - Kafka UI - Zipkin - Prometheus - Grafana -
+Mailpit
+
+Started using:
+
+    docker compose up -d
+
+------------------------------------------------------------------------
+
+docker-compose.yml
+
+Purpose: Infrastructure configuration file.
+
+Important sections:
+
+services: Defines the applications to run.
+
+postgres: Name of the PostgreSQL service.
+
+image: postgres:17 Docker downloads and uses PostgreSQL 17.
+
+container_name: bankx-postgres Gives the container a meaningful name.
+
+environment: POSTGRES_DB POSTGRES_USER POSTGRES_PASSWORD
+
+These initialize PostgreSQL during first startup.
+
+ports: 5432:5432
+
+Meaning:
+
+Host (Windows) localhost:5432 | V Docker Container PostgreSQL:5432
+
+General Rule:
+
+HOST_PORT : CONTAINER_PORT
+
+volumes: postgres_data:/var/lib/postgresql/data
+
+Purpose: Persist database data even if the container is deleted.
+
+------------------------------------------------------------------------
+
+Commands Learned
+
+Check Docker Version
+
+docker –version
+
+Check Docker Compose Version
+
+docker compose version
+
+List Running Containers
+
+docker ps
+
+List All Containers
+
+docker ps -a
+
+Start Infrastructure
+
+docker compose up -d
+
+Stop Infrastructure
+
+docker compose down
+
+View Logs
+
+docker logs bankx-postgres
+
+Enter Container
+
+docker exec -it bankx-postgres bash
+
+Open PostgreSQL CLI
+
+psql -U bankx_user -d bankx_db
+
+Exit PostgreSQL
+
+Exit Container
+
+exit
+
+------------------------------------------------------------------------
+
+What Docker Did Automatically
+
+1.  Pulled postgres:17 image.
+2.  Created Docker network.
+3.  Created persistent volume.
+4.  Created PostgreSQL container.
+5.  Started PostgreSQL.
+
+------------------------------------------------------------------------
+
+Infrastructure Built
+
+Current
+
+BankX └── PostgreSQL
+
+Future
+
+BankX ├── PostgreSQL ├── Redis ├── Kafka ├── Kafka UI ├── Zipkin ├──
+Prometheus ├── Grafana └── Mailpit
+
+------------------------------------------------------------------------
+
+Key Takeaways
+
+-   Docker runs applications in isolated containers.
+-   Images are templates; containers are running instances.
+-   Docker Compose manages multiple services.
+-   Port mapping exposes container services to the host.
+-   Volumes preserve data.
+-   We now have a reproducible PostgreSQL environment for BankX.
+
+------------------------------------------------------------------------
+
+Next Steps
+
+1.  Connect Spring Boot to PostgreSQL.
+2.  Configure application.yml.
+3.  Verify datasource using Actuator.
+4.  Create the Customer entity.
+5.  Allow Hibernate to generate the schema.
+6.  Verify tables inside PostgreSQL.
