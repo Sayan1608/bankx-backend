@@ -7,10 +7,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping(path = "/api/customers")
@@ -23,5 +20,11 @@ public class CustomerController {
     public ResponseEntity<CustomerResponse> registerCustomer(@Valid @RequestBody CustomerRequest customerRequest) {
         CustomerResponse customerResponse = customerService.registerCustomer(customerRequest);
         return ResponseEntity.status(HttpStatus.CREATED).body(customerResponse);
+    }
+
+    @GetMapping("/{customerId}")
+    public ResponseEntity<CustomerResponse> getCustomerById(@PathVariable Long customerId) {
+        CustomerResponse customerResponse = customerService.getCustomerById(customerId);
+        return ResponseEntity.ok(customerResponse);
     }
 }

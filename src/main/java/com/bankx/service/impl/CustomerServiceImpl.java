@@ -5,6 +5,7 @@ import com.bankx.dto.response.CustomerResponse;
 import com.bankx.entity.Customer;
 import com.bankx.enums.CustomerStatus;
 import com.bankx.exception.CustomerAlreadyExistsException;
+import com.bankx.exception.CustomerNotFoundException;
 import com.bankx.mapper.CustomerMapper;
 import com.bankx.repository.CustomerRepository;
 import com.bankx.service.CustomerService;
@@ -62,5 +63,12 @@ public class CustomerServiceImpl implements CustomerService {
         // 5) Convert the persisted customer entity object to customer response and return
         log.info("Customer entity before creating response: {}", customerSaved);
         return customerMapper.toResponse(customerSaved);
+    }
+
+    @Override
+    public CustomerResponse getCustomerById(Long customerId) {
+        Customer customer = customerRepository.findById(customerId)
+                .orElseThrow(() -> new CustomerNotFoundException("Customer not found with id: " + customerId));
+        return customerMapper.toResponse(customer);
     }
 }
